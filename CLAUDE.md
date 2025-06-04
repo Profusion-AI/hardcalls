@@ -1,7 +1,7 @@
 # CLAUDE_CODE_GUIDE.md - Hard Calls Development Guide
 
-**Last Updated**: [Current Date & Time]
-**Target Launch**: [Your Target Launch Date for Public Beta] 🎯
+**Last Updated**: June 4, 2025 2:30 PM
+**Target Launch**: June 20, 2025 (Public Beta) 🎯
 
 ## 🎯 MVP Focus: Real-Time AI Call Delegation
 
@@ -9,7 +9,7 @@
 
 ## 🎉 Current Status
 
-**Overall Status**: [e.g., 🟡 IN ACTIVE DEVELOPMENT / 🟢 CORE FEATURES INTEGRATED / ✅ DEPLOYED TO STAGING]
+**Overall Status**: 🔴 INITIAL SETUP - Fresh repo, beginning development
 
 ### Key Service Endpoints (Anticipated/Actual)
 
@@ -19,15 +19,15 @@
 
 ### What's Working / In Progress (Update as you go)
 
-1. **🟡 User Onboarding & Voice Cloning**: UI for voice sample upload; ElevenLabs cloning API integration in progress.
-2. **🟡 AI Call Initiation**: UI for call details; backend logic to trigger Twilio in progress.
-3. **🟡 Real-Time AI Conversation (Voice Gateway)**:
-    - Twilio Media Streams connection: [Status]
-    - ElevenLabs Conversational AI 2.0 WebSocket connection: [Status]
-    - Audio piping (Twilio <-> ElevenLabs): [Status]
-4. **🟢 Authentication**: Supabase Auth integration functional for user sign-up/login.
-5. **⚪️ Database**: Supabase (PostgreSQL) for user data, voice IDs, call metadata (schema defined).
-6. **⚪️ Deployment Scaffolding**: Vercel for frontend, Fly.io/Render for Voice Gateway (initial `fly.toml`/`render.yaml` drafted).
+1. **⚪️ User Onboarding & Voice Cloning**: Not started. Need to build UI for voice sample upload and ElevenLabs integration.
+2. **⚪️ AI Call Initiation**: Not started. Need UI and backend logic to trigger Twilio calls.
+3. **⚪️ Real-Time AI Conversation (Voice Gateway)**:
+    - Twilio Media Streams connection: Not started
+    - ElevenLabs Conversational AI 2.0 WebSocket connection: Not started
+    - Audio piping (Twilio <-> ElevenLabs): Not started
+4. **⚪️ Authentication**: Supabase Auth integration pending setup.
+5. **⚪️ Database**: Supabase (PostgreSQL) needs to be configured and schema created.
+6. **⚪️ Deployment Scaffolding**: Vercel for frontend ready (Next.js), Voice Gateway deployment TBD.
 
 ### MVP Decisions (Reaffirming from PRD)
 
@@ -80,39 +80,66 @@ graph TD
 
 ## 📋 Recent Progress & Focus Areas
 
-### [Current Date] - Focus: [e.g., Voice Gateway - Twilio Media Stream Ingestion]
+### June 4, 2025 - Initial Repository Setup & Planning
 
-#### Tasks for Claude Code
+#### Immediate Action Items (Next 48 Hours)
 
-1. **[Specific Task 1]**: e.g., "Claude Code, scaffold a Node.js Express route in `services/voice-gateway/src/twilioHandler.ts` that accepts a WebSocket connection for Twilio Media Streams. Log incoming message types."
-2. **[Specific Task 2]**: e.g., "Claude Code, using the Supabase client (`lib/supabaseClient.ts`), write a function to fetch a user's ElevenLabs voice ID based on their user ID."
-3. **[Blocker/Issue]**: e.g., "Encountering type errors when trying to pipe the Twilio audio stream. See `[file:line]`."
+1. **🔴 Critical Path Setup**:
+   - Set up Supabase project and get credentials
+   - Create `.env.local` with all required environment variables
+   - Install core dependencies: `@supabase/supabase-js`, `@supabase/auth-helpers-nextjs`
+   - Create basic folder structure: `lib/`, `components/`, `services/`
 
-#### Decisions Made
+2. **🟡 Authentication Foundation** (Day 1-2):
+   - Implement Supabase client singleton in `lib/supabaseClient.ts`
+   - Create auth context provider for React
+   - Build login/signup components with email/password
+   - Set up protected routes using Next.js middleware
 
-- [e.g., Decided to use `ws` library for the WebSocket server in Voice Gateway.]
-- [e.g., Confirmed audio format from Twilio Media Streams is PCM µ-law at 8000Hz.]
+3. **🟡 Voice Recording UI** (Day 2-3):
+   - Create voice recording component using MediaRecorder API
+   - Implement audio visualization during recording
+   - Add playback functionality for recorded samples
+   - Store recordings temporarily in browser before upload
 
-#### What We Learned
+#### Technical Decisions & Insights
 
-- [e.g., ElevenLabs Conversational AI WebSocket expects audio in base64 encoded chunks.]
-- [e.g., Managing environment variables securely for the Voice Gateway on Fly.io requires using `fly secrets set`.]
+1. **Architecture Simplifications**:
+   - Use Next.js API routes for all backend logic initially (avoid separate backend service)
+   - Leverage Vercel's edge functions for WebSocket connections if possible
+   - Start with client-side audio recording (no server-side processing for MVP)
 
----
+2. **Dependencies to Install**:
+   ```bash
+   npm install @supabase/supabase-js @supabase/ssr
+   npm install --save-dev @types/dom-mediacapture-record
+   ```
 
-### [Previous Date] - Success: User Onboarding UI & Voice Sample Upload
+3. **Environment Variables Structure**:
+   ```
+   NEXT_PUBLIC_SUPABASE_URL=
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=
+   SUPABASE_SERVICE_KEY=
+   ELEVENLABS_API_KEY=
+   TWILIO_ACCOUNT_SID=
+   TWILIO_AUTH_TOKEN=
+   TWILIO_PHONE_NUMBER=
+   ```
 
-#### Key Achievements
+#### Critical Path to MVP (16 days remaining)
 
-1. **✅ User Registration/Login**: Supabase Auth UI flows working.
-2. **✅ Voice Sample Upload UI**: Component created in Next.js for audio recording/upload.
-3. **✅ API Endpoint for Upload**: Next.js API route to receive audio and trigger (mocked) ElevenLabs cloning.
+**Week 1 (June 4-10)**: Foundation
+- Days 1-2: Auth + Database setup
+- Days 3-4: Voice recording/upload UI
+- Days 5-7: ElevenLabs integration for voice cloning
 
-#### Claude Code Contributions
+**Week 2 (June 11-17)**: Core Functionality
+- Days 8-10: Voice Gateway service setup
+- Days 11-12: Twilio integration
+- Days 13-14: ElevenLabs Conversational AI WebSocket integration
 
-- Generated the initial Supabase client setup (`lib/supabaseClient.ts`).
-- Scaffolded the React component for voice recording using `navigator.mediaDevices.getUserMedia`.
-- Created the Next.js API route structure for handling the audio file upload.
+**Week 3 (June 18-20)**: Polish & Deploy
+- Days 15-16: Testing, bug fixes, deployment
 
 ---
 
@@ -143,6 +170,49 @@ Refer to `README.md` for the full list and `.env.example`. Key variables include
 - `ELEVENLABS_API_KEY`
 - `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`
 - (For Voice Gateway deployment) Any specific service URLs or ports.
+
+## 🗄️ Database Schema (Supabase/PostgreSQL)
+
+### Core Tables for MVP
+
+```sql
+-- Users table (managed by Supabase Auth)
+-- auth.users
+
+-- User profiles (extended user data)
+CREATE TABLE profiles (
+  id UUID PRIMARY KEY REFERENCES auth.users(id),
+  created_at TIMESTAMP DEFAULT NOW(),
+  updated_at TIMESTAMP DEFAULT NOW(),
+  elevenlabs_voice_id TEXT,
+  voice_sample_url TEXT,
+  voice_clone_status TEXT DEFAULT 'pending' -- pending, processing, ready, failed
+);
+
+-- Calls table
+CREATE TABLE calls (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES profiles(id),
+  created_at TIMESTAMP DEFAULT NOW(),
+  phone_number TEXT NOT NULL,
+  objective TEXT NOT NULL,
+  status TEXT DEFAULT 'pending', -- pending, in_progress, completed, failed
+  started_at TIMESTAMP,
+  ended_at TIMESTAMP,
+  duration_seconds INTEGER,
+  twilio_call_sid TEXT,
+  error_message TEXT
+);
+
+-- Call transcripts (optional for MVP, but useful)
+CREATE TABLE call_transcripts (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  call_id UUID REFERENCES calls(id),
+  timestamp TIMESTAMP DEFAULT NOW(),
+  speaker TEXT NOT NULL, -- 'agent' or 'callee'
+  text TEXT NOT NULL
+);
+```
 
 ## 📁 Key Files & Modules (Anticipated)
 
@@ -192,6 +262,39 @@ Refer to `README.md` for the full list and `.env.example`. Key variables include
   - **Claude Code**: Help create the call initiation form.
 - **Day 10**: Deployment to staging (Vercel, Fly.io/Render), final testing.
 - **Day 11-14**: Buffer, bug fixing, prep for Public Beta.
+
+## 🚀 Key Optimizations for Rapid MVP Development
+
+### Architectural Decisions to Accelerate Development
+
+1. **Monorepo with Next.js API Routes First**:
+   - Start with everything in the Next.js app (including WebSocket handling)
+   - Extract Voice Gateway to separate service only if Vercel limitations require it
+   - This reduces deployment complexity and speeds up iteration
+
+2. **Use ElevenLabs' Built-in Features**:
+   - Their Conversational AI 2.0 handles turn-taking, interruption, and natural flow
+   - Don't build custom conversation state management
+   - Focus only on the audio piping layer
+
+3. **Simplified Voice Gateway Architecture**:
+   ```typescript
+   // Minimal Voice Gateway responsibilities:
+   // 1. Accept Twilio Media Stream WebSocket
+   // 2. Open WebSocket to ElevenLabs Conversational AI
+   // 3. Pipe audio bidirectionally with format conversion
+   // 4. Handle connection lifecycle and errors
+   ```
+
+4. **Testing Strategy**:
+   - Use Twilio's Test Credentials for development
+   - Create a simple "echo test" mode before ElevenLabs integration
+   - Record sample conversations for replay testing
+
+5. **State Management Simplification**:
+   - Use React Query for all API calls (already installed)
+   - Avoid complex state management libraries
+   - Keep call state minimal: initiated, active, completed
 
 ## ⚠️ Important Notes for Claude Code & Team
 
