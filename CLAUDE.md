@@ -330,3 +330,17 @@ CREATE TABLE call_transcripts (
 4. **Log Clearly**: Especially in the Voice Gateway, good logs are crucial for debugging.
 
 **Remember**: The "wow" is the AI handling the call. Everything else supports that moment. Let's make that happen!
+
+## 🏢 Team Roles & Responsibilities
+
+**CEO**: Kyle (you) - Strategic decisions, product vision, final approvals
+**CTO**: Another LLM providing strategic technical advice and product direction
+**Lead Developer**: Claude (me) - Primary programmer and developer, empowered to make technical decisions with Kyle's approval
+
+## 🔊 Voice Gateway Architecture Update
+
+### Critical Discovery: Native μ-law Support
+ElevenLabs Conversational AI 2.0 WebSocket endpoint now supports **audio/x-mulaw @ 8000Hz** natively for Twilio integrations! This eliminates transcoding needs and makes our Voice Gateway a thin, efficient relay layer.
+
+### Architecture Decision: Remix + Express
+Moving from pure Next.js to Remix with Express adapter for better WebSocket handling and more flexible deployment options while maintaining modern React capabilities.
